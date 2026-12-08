@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One colour is included. An empty list cannot satisfy surjectivity into a nonempty colour type.",
+      "clause": "open-necklace-and-exact-colours",
+      "conclusion": "The allocation must handle arbitrary finite linear colour orders with these actual colours.",
+      "definitions": "Fin n gives the ordered bead positions. Fin k indexes colours and surjectivity says all k occur.",
+      "dependencies": "Fin, Function.Surjective and the necklaceColourClass fibre definition.",
+      "hypotheses": "The target requires 1 ≤ k and a surjective colour map.",
+      "nonvacuity": "There are instances with t copies of each colour, for every permitted k and t.",
+      "quantifiers": "The target is universal in n, k, t and the colour map.",
+      "scope_and_credit": "The open-necklace convention is stated in the abstract and §1.1 of arXiv:2612.09956v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every occurring colour has at least t beads. Multiplicity exactly t is allowed.",
+      "clause": "divisible-colour-fibres",
+      "conclusion": "The premises supply integral per-recipient quotas for every colour.",
+      "definitions": "The colour class is the filter of all bead positions by equality with the given colour.",
+      "dependencies": "Finset.univ, Finset.filter, Finset.card and natural-number divisibility.",
+      "hypotheses": "The number of agents is t, and t divides the cardinality of each colour fibre.",
+      "nonvacuity": "A block of t copies of each colour meets all these divisibility premises.",
+      "quantifiers": "Every colour fibre satisfies the divisibility condition, independently of the valuations.",
+      "scope_and_credit": "The divisibility convention is in the abstract and §1.1 and is carried into Question 6.2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Three agents are included. A value may vanish or coincide with another agent's value at some positions.",
+      "clause": "distinct-nonnegative-additive-values",
+      "conclusion": "The existence statement applies to every such valuation profile.",
+      "definitions": "A valuation is determined by its values on single beads, with bundle values obtained by summation.",
+      "dependencies": "Fin, ℝ, Function.Injective, the explicit pointwise nonnegativity premise and the finite sum in the conclusion.",
+      "hypotheses": "The target assumes 3 ≤ t, pointwise nonnegativity and injectivity of the map from agents to value functions.",
+      "nonvacuity": "Distinct nonnegative constants on the nonempty bead list give a permitted profile.",
+      "quantifiers": "Every agent chooses a valuation function and every bead has a real value for that agent.",
+      "scope_and_credit": "§6.3 refers to different additive valuations. Corollary 2.6 treats two agents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Multiplicity t forces exactly one bead of that colour in each bundle.",
+      "clause": "complete-colour-balanced-allocation",
+      "conclusion": "The bundles partition every bead and the two intersections in the target have equal cardinality for every colour and recipient pair.",
+      "definitions": "The target uses one owner per bead and intersects ownership fibres with colour fibres.",
+      "dependencies": "necklaceBundle, necklaceColourClass, Finset intersection and cardinality.",
+      "hypotheses": "All occurring colour multiplicities are divisible by t.",
+      "nonvacuity": "A complete allocation meeting the colour quotas alone exists by listing each fibre and dividing it into t equal sets.",
+      "quantifiers": "One ownership map must work for every colour and every pair of recipients.",
+      "scope_and_credit": "Definition 1.1 gives fairness by exact colour counts. Question 6.2 also assigns the bundles to individual agents.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last bead has no successor. The smallest parameter pair t = 3 and k = 1 yields eight allowed cuts.",
+      "clause": "first-cut-bound",
+      "conclusion": "The number of owner changes is bounded above by (t − 1)(k + t).",
+      "definitions": "necklaceCutCount counts precisely the consecutive bead positions whose owners differ.",
+      "dependencies": "necklaceCutCount and arithmetic on ℕ.",
+      "hypotheses": "The necklace is open and the cut allowance uses its actual k colours and its t recipients.",
+      "nonvacuity": "The allowance is meaningful for unbounded necklace length even with fixed k and t.",
+      "quantifiers": "The bound applies to the same allocation witnessing exact colour balance and EF1.",
+      "scope_and_credit": "The first allowance in Question 6.2 follows the continuous model's count of k colour measures and t valuation measures. The smaller allowance is the parenthetical question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximum is zero for an empty bundle. For i = j the inequality holds by nonnegativity of the maximum.",
+      "clause": "recipient-specific-ef1",
+      "conclusion": "After removing at most one bead from j's bundle, i's own bundle has value at least as large to i.",
+      "definitions": "The LHS of the Lean inequality is the value of j's bundle minus its maximum bead value, both computed using i's valuation. The RHS is i's valuation of i's own bundle.",
+      "dependencies": "necklaceMaxBeadValue, Finset.sup', finite sums and the order on ℝ.",
+      "hypotheses": "Values are nonnegative and additive. A largest bead of a nonempty finite bundle attains the maximal possible reduction.",
+      "nonvacuity": "With k ≥ 1 and positive divisible colour counts, exact balance makes each bundle nonempty. A single removal must work for each comparison separately.",
+      "quantifiers": "The inequality is required for every ordered pair i, j under the same complete allocation.",
+      "scope_and_credit": "Definition 1.1 gives the common-valuation formula. Question 6.2 requests EF1 for each recipient, consistent with Corollary 2.6 and the cardinality-constrained EF1 definition cited in §1.2.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "889baa3373e6ce9ecafe46d884598be050f74f40d87d7ee2db3b3c08c619a401",
+  "repository": "lean4human/L4H-20261208-174217-5123-FairEF1NecklacesDistinctValuationsStandardCutBound",
+  "reviewer_operation": "site-review-UxcO5_DXeERTyci7tM4WzFtYTu0H_9i1IMBF_CpKlZ8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript, the submitted Chinese statement, and the exact official Target.lean agree with the first allowance of Question 6.2 in arXiv:2612.09956v1. The ownership map realises the requested assignment and its single witness satisfies all three conclusions. Surjectivity captures the actual colour count and the per-fibre divisibility condition is the standing colour convention of the paper. For additive values, each comparing recipient eliminates envy by removing a maximum-value bead under that recipient's valuation whenever any one-bead removal suffices. The strict reading of different valuations is pairwise distinction. Even if the phrase is taken to allow coincidences, the universal existence statement extends by perturbing one fixed bead by distinct nonnegative offsets tending to zero, selecting a subsequence with constant allocation, and passing the finite-sum and finite-maximum inequalities to the limit. The parenthetical smaller budget is a separately recorded subquestion. The freeze correctly credits all four authors and registers the first allowance as posed in the original version.",
+  "source_digest": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae",
+  "target_id": "proposition"
+}

@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Consider a finite open necklace",
+      "id": "open-necklace-and-exact-colours",
+      "lean_fragment": "Function.Surjective colour",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the number of beads of each colour is divisible by $t$",
+      "id": "divisible-colour-fibres",
+      "lean_fragment": "(∀ c, t ∣ (necklaceColourClass colour c).card)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The $t$ valuations are pairwise distinct as functions on the bead positions.",
+      "id": "distinct-nonnegative-additive-values",
+      "lean_fragment": "Function.Injective value",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every recipient gets the same number of beads of each colour.",
+      "id": "complete-colour-balanced-allocation",
+      "lean_fragment": "∃ owner : Fin n → Fin t,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The allocation uses at most $(t-1)(k+t)$ cuts.",
+      "id": "first-cut-bound",
+      "lean_fragment": "necklaceCutCount owner ≤ (t - 1) * (k + t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Recipient $i$ uses their own valuation on both bundles and on the bead removed from $B_j$.",
+      "id": "recipient-specific-ef1",
+      "lean_fragment": "necklaceMaxBeadValue (value i) (necklaceBundle owner j)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e077c0c590604d73bdad88834e1b5f523f102bf5",
+  "reading": {
+    "en": {
+      "contribution": "Question 6.2 first asks whether that budget suffices for an allocation of whole beads that gives every recipient equal counts of each colour and satisfies each recipient's own EF1 comparisons.",
+      "credit": "Noga Alon, Zuzanna Grabarz, Jarosław Grytczuk and Marta Więcławska posed the question in arXiv:2612.09956v1 on 6 December 2026, §6.3, p. 24. Their Corollary 2.6 covers two recipients. Biswas and Barman's Theorem 1 gives EF1 under colour quotas when cuts are unrestricted.",
+      "motivation": "The continuous necklace theorem allows up to (t − 1)(k + t) cuts to split k colour measures and t personal value measures equally. Beads in the discrete question must be assigned whole.",
+      "statement": "Let $t\\geq 3$ and $k\\geq 1$ be integers. Consider a finite open necklace $x_1,\\ldots,x_n$ using exactly $k$ colours, where the number of beads of each colour is divisible by $t$. Recipient $i$ has a nonnegative additive valuation given by the bead values $v_i(x)\\geq 0$. The $t$ valuations are pairwise distinct as functions on the bead positions.\n\nIs there always an allocation of all the beads to the $t$ recipients, with bundle $B_i$ assigned to recipient $i$, satisfying the following conditions?\n\n- Every recipient gets the same number of beads of each colour.\n- The allocation uses at most $(t-1)(k+t)$ cuts. Each consecutive pair $x_r,x_{r+1}$ with different recipients counts as one cut, for $1\\leq r<n$.\n- The allocation is envy-free up to one bead (EF1). For every ordered pair $i,j$,\n  $$v_i(B_i)\\geq v_i(B_j)-M_i(B_j),$$\n  where $v_i(B)=\\sum_{x\\in B}v_i(x)$ and $M_i(B)=\\max_{x\\in B}v_i(x)$, with $M_i(\\varnothing)=0$. Recipient $i$ uses their own valuation on both bundles and on the bead removed from $B_j$.",
+      "title": "Fair EF1 necklace splitting with distinct valuations and the (t−1)(k+t) cut bound (Alon–Grabarz–Grytczuk–Więcławska Question 6.2)"
+    },
+    "zh": {
+      "contribution": "问题 6.2 的第一问考察能否在该切割上限内将每种颜色的珠子精确均分，并按每位参与者自己的估值满足去掉至多一颗珠子后的无嫉妒性。",
+      "credit": "Noga Alon、Zuzanna Grabarz、Jarosław Grytczuk 和 Marta Więcławska 在 2026 年 12 月 6 日的 arXiv:2612.09956v1 第 24 页 §6.3 提出本题。推论 2.6 覆盖两位参与者。Biswas 与 Barman 的定理 1 在切割次数不限时给出颜色配额下的 EF1 分配。",
+      "motivation": "连续项链分割定理用至多 (t−1)(k+t) 刀均分 k 个颜色测度和 t 个个人估值测度。离散问题要求整颗分配珠子。",
+      "statement": "设 $t\\geq 3$、$k\\geq 1$ 为整数。给定一条有限的开口项链 $x_1,\\ldots,x_n$，珠子恰有 $k$ 种颜色，每种颜色的珠子数均可被 $t$ 整除。参与者 $i$ 的非负加性估值由每颗珠子的价值 $v_i(x)\\geq 0$ 给出。这 $t$ 个估值作为珠子位置上的函数两两不同。\n\n能否总是将全部珠子分给这 $t$ 位参与者，使参与者 $i$ 得到一份 $B_i$，并满足以下条件？\n\n- 每种颜色的珠子在所有参与者之间等量分配。\n- 切割次数至多为 $(t-1)(k+t)$。对每个 $1\\leq r<n$，若相邻珠子 $x_r,x_{r+1}$ 的归属不同，就计一次切割。\n- 分配满足去除至多一颗珠子后的无嫉妒性（EF1）。对每个有序对 $i,j$，有\n  $$v_i(B_i)\\geq v_i(B_j)-M_i(B_j),$$\n  其中 $v_i(B)=\\sum_{x\\in B}v_i(x)$、$M_i(B)=\\max_{x\\in B}v_i(x)$，且约定 $M_i(\\varnothing)=0$。两份珠子及从 $B_j$ 去除的珠子均按参与者 $i$ 自己的估值计算。",
+      "title": "不同估值下项链的公平 EF1 分割与 (t−1)(k+t) 切割上限（Alon–Grabarz–Grytczuk–Więcławska 问题 6.2）"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-174217-5123-FairEF1NecklacesDistinctValuationsStandardCutBound",
+  "review_scope": {
+    "boundary_cases": "The minimum agent count is three, one colour is allowed, and no wraparound cut is counted. The EF1 formula uses a zero maximum for an empty bundle.",
+    "correspondence": {
+      "conclusion": "Some complete allocation simultaneously meets exact per-colour quotas, each agent's EF1 comparisons, and the (t − 1)(k + t) cut bound.",
+      "correspondence": "The common-valuation inequality in Definition 1.1 is specialized per comparing agent i. The map into Fin t combines the partition and its assignment to labelled recipients in one witness.",
+      "definitions": "A bead is an ordered position, a bundle is an ownership fibre, and a cut is an adjacent ownership change. The EF1 maximum is evaluated from the comparing agent's perspective.",
+      "hypotheses": "Quantify over each finite open necklace with exactly k ≥ 1 colours and colour sizes divisible by t, and each profile of t ≥ 3 pairwise different nonnegative additive valuations.",
+      "reviewer": "site-review-UxcO5_DXeERTyci7tM4WzFtYTu0H_9i1IMBF_CpKlZ8",
+      "scope": "Question 6.2's parenthetical allowance is (t − 1)(k + 1). Question 6.1 uses a common valuation. Corollary 2.6 settles the two-recipient case.",
+      "source_statement": "Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, §6.3, Question 6.2, p. 24, first cut allowance. The abstract, §1.1 and Definition 1.1 provide the colouring, divisibility and open-necklace conventions."
+    },
+    "dependencies": "The source uses Definition 1.1 and §6.3. The Lean statement uses finite types, finite set filters, intersections and sums, and the maximum of a nonempty finite set of real values.",
+    "domains": "Natural counts, finite linearly ordered positions, finite colour and recipient index types, and real nonnegative bead values.",
+    "nonvacuity": "For any t ≥ 3 and k ≥ 1, a necklace with t beads per colour and distinct constant valuations is admissible.",
+    "preparer": "site-publication-e077c0c590604d73bdad88834e1b5f523f102bf5",
+    "reviewer": "site-review-UxcO5_DXeERTyci7tM4WzFtYTu0H_9i1IMBF_CpKlZ8",
+    "source_sha256": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae",
+    "target_digest": "5c7b299a85b9b332bd0b1757fbb1ecffd26e7a5667a04810f87ea5e6026a6655"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Noga Alon",
+      "Zuzanna Grabarz",
+      "Jarosław Grytczuk",
+      "Marta Więcławska"
+    ],
+    "locator": "arXiv:2612.09956v1, §6.3, Question 6.2, p. 24, first cut allowance (t − 1)(k + t)",
+    "path": "README.md",
+    "prior_credit": "Alon, Grabarz, Grytczuk, and Więcławska posed this question and settled the case of two recipients in Corollary 2.6. Theorem 1 of Biswas and Barman (2018), cited in §1.2 of the source, gives EF1 under the exact colour quotas when the number of cuts is unrestricted. Alon’s continuous necklace-splitting theorem gives the stated cut bound for equal shares of the colour and valuation measures in the divisible model.",
+    "revision": "e077c0c590604d73bdad88834e1b5f523f102bf5",
+    "sha256": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae"
+  },
+  "source_digest": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae",
+  "sources": {
+    "README.md": {
+      "sha256": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Basic.Real.Basic\nimport Mathlib.Data.Finset.Lattice.Fold\nimport Mathlib.Data.Fintype.Basic\n\nopen scoped BigOperators\n\n/-- Positions of one colour on the open necklace. -/\ndef necklaceColourClass {n k : ℕ} (colour : Fin n → Fin k) (c : Fin k) :\n    Finset (Fin n) :=\n  Finset.univ.filter (fun bead => colour bead = c)\n\n/-- Positions assigned to one recipient. -/\ndef necklaceBundle {n t : ℕ} (owner : Fin n → Fin t) (recipient : Fin t) :\n    Finset (Fin n) :=\n  Finset.univ.filter (fun bead => owner bead = recipient)\n\n/-- Count changes of recipient at consecutive positions of the open necklace. -/\ndef necklaceCutCount {n t : ℕ} (owner : Fin n → Fin t) : ℕ :=\n  (Finset.univ.filter (fun bead : Fin n =>\n    if h : bead.val + 1 < n then owner bead ≠ owner ⟨bead.val + 1, h⟩\n    else False)).card\n\n/-- The largest bead value under the supplied valuation, with zero for an empty bundle. -/\nnoncomputable def necklaceMaxBeadValue {n : ℕ} (value : Fin n → ℝ)\n    (bundle : Finset (Fin n)) : ℝ :=\n  if h : bundle.Nonempty then bundle.sup' h value else 0\n\n/-- Alon, Grabarz, Grytczuk and Więcławska, Question 6.2, first cut allowance. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n k t : ℕ) (colour : Fin n → Fin k) (value : Fin t → Fin n → ℝ),\n    3 ≤ t →\n    1 ≤ k →\n    Function.Surjective colour →\n    (∀ c, t ∣ (necklaceColourClass colour c).card) →\n    (∀ i bead, 0 ≤ value i bead) →\n    Function.Injective value →\n    ∃ owner : Fin n → Fin t,\n      (∀ (c : Fin k) (i j : Fin t),\n        ((necklaceBundle owner i) ∩ (necklaceColourClass colour c)).card =\n        ((necklaceBundle owner j) ∩ (necklaceColourClass colour c)).card) ∧\n      (∀ i j : Fin t,\n        (∑ bead ∈ necklaceBundle owner j, value i bead) -\n          necklaceMaxBeadValue (value i) (necklaceBundle owner j) ≤\n        (∑ bead ∈ necklaceBundle owner i, value i bead)) ∧\n      necklaceCutCount owner ≤ (t - 1) * (k + t)\n",
+    "state": "preparing",
+    "target_digest": "5c7b299a85b9b332bd0b1757fbb1ecffd26e7a5667a04810f87ea5e6026a6655"
+  },
+  "target_id": "proposition"
+}
