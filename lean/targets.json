@@ -9,5 +9,36 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-174217-5123-FairEF1NecklacesDistinctValuationsStandardCutBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $t\\geq 3$ and $k\\geq 1$ be integers. Consider a finite open necklace $x_1,\\ldots,x_n$ using exactly $k$ colours, where the number of beads of each colour is divisible by $t$. Recipient $i$ has a nonnegative additive valuation given by the bead values $v_i(x)\\geq 0$. The $t$ valuations are pairwise distinct as functions on the bead positions.\n\nIs there always an allocation of all the beads to the $t$ recipients, with bundle $B_i$ assigned to recipient $i$, satisfying the following conditions?\n\n- Every recipient gets the same number of beads of each colour.\n- The allocation uses at most $(t-1)(k+t)$ cuts. Each consecutive pair $x_r,x_{r+1}$ with different recipients counts as one cut, for $1\\leq r<n$.\n- The allocation is envy-free up to one bead (EF1). For every ordered pair $i,j$,\n  $$v_i(B_i)\\geq v_i(B_j)-M_i(B_j),$$\n  where $v_i(B)=\\sum_{x\\in B}v_i(x)$ and $M_i(B)=\\max_{x\\in B}v_i(x)$, with $M_i(\\varnothing)=0$. Recipient $i$ uses their own valuation on both bundles and on the bead removed from $B_j$.",
+          "title": "Fair EF1 necklace splitting with distinct valuations and the (t−1)(k+t) cut bound (Alon–Grabarz–Grytczuk–Więcławska Question 6.2)",
+          "value": "The question asks whether exact colour quotas and each recipient’s EF1 guarantee can be achieved together within the cut budget suggested by the continuous necklace theorem with one measure per colour and one per recipient."
+        },
+        "zh": {
+          "statement": "设 $t\\geq 3$、$k\\geq 1$ 为整数。给定一条有限的开口项链 $x_1,\\ldots,x_n$，珠子恰有 $k$ 种颜色，每种颜色的珠子数均可被 $t$ 整除。参与者 $i$ 的非负加性估值由每颗珠子的价值 $v_i(x)\\geq 0$ 给出。这 $t$ 个估值作为珠子位置上的函数两两不同。\n\n能否总是将全部珠子分给这 $t$ 位参与者，使参与者 $i$ 得到一份 $B_i$，并满足以下条件？\n\n- 每种颜色的珠子在所有参与者之间等量分配。\n- 切割次数至多为 $(t-1)(k+t)$。对每个 $1\\leq r<n$，若相邻珠子 $x_r,x_{r+1}$ 的归属不同，就计一次切割。\n- 分配满足去除至多一颗珠子后的无嫉妒性（EF1）。对每个有序对 $i,j$，有\n  $$v_i(B_i)\\geq v_i(B_j)-M_i(B_j),$$\n  其中 $v_i(B)=\\sum_{x\\in B}v_i(x)$、$M_i(B)=\\max_{x\\in B}v_i(x)$，且约定 $M_i(\\varnothing)=0$。两份珠子及从 $B_j$ 去除的珠子均按参与者 $i$ 自己的估值计算。",
+          "title": "不同估值下项链的公平 EF1 分割与 (t−1)(k+t) 切割上限（Alon–Grabarz–Grytczuk–Więcławska 问题 6.2）",
+          "value": "连续项链分割定理对每种颜色和每位参与者分别使用一个测度，由此给出切割上限。本题询问，在该上限内能否同时做到各色珠子精确均分，并让每位参与者都满足按自身估值计算的 EF1。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Noga Alon",
+          "Zuzanna Grabarz",
+          "Jarosław Grytczuk",
+          "Marta Więcławska"
+        ],
+        "locator": "arXiv:2612.09956v1, §6.3, Question 6.2, p. 24, first cut allowance (t − 1)(k + t)",
+        "path": "README.md",
+        "prior_credit": "Alon, Grabarz, Grytczuk, and Więcławska posed this question and settled the case of two recipients in Corollary 2.6. Theorem 1 of Biswas and Barman (2018), cited in §1.2 of the source, gives EF1 under the exact colour quotas when the number of cuts is unrestricted. Alon’s continuous necklace-splitting theorem gives the stated cut bound for equal shares of the colour and valuation measures in the divisible model.",
+        "revision": "e077c0c590604d73bdad88834e1b5f523f102bf5",
+        "sha256": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae"
+      },
+      "state": "preparing",
+      "target_digest": "5c7b299a85b9b332bd0b1757fbb1ecffd26e7a5667a04810f87ea5e6026a6655"
+    }
+  }
 }
