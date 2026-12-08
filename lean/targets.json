@@ -24,6 +24,30 @@
           "value": "连续项链分割定理对每种颜色和每位参与者分别使用一个测度，由此给出切割上限。本题询问，在该上限内能否同时做到各色珠子精确均分，并让每位参与者都满足按自身估值计算的 EF1。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum agent count is three, one colour is allowed, and no wraparound cut is counted. The EF1 formula uses a zero maximum for an empty bundle.",
+        "correspondence": {
+          "conclusion": "Some complete allocation simultaneously meets exact per-colour quotas, each agent's EF1 comparisons, and the (t − 1)(k + t) cut bound.",
+          "correspondence": "The common-valuation inequality in Definition 1.1 is specialized per comparing agent i. The map into Fin t combines the partition and its assignment to labelled recipients in one witness.",
+          "definitions": "A bead is an ordered position, a bundle is an ownership fibre, and a cut is an adjacent ownership change. The EF1 maximum is evaluated from the comparing agent's perspective.",
+          "hypotheses": "Quantify over each finite open necklace with exactly k ≥ 1 colours and colour sizes divisible by t, and each profile of t ≥ 3 pairwise different nonnegative additive valuations.",
+          "reviewer": "site-review-UxcO5_DXeERTyci7tM4WzFtYTu0H_9i1IMBF_CpKlZ8",
+          "scope": "Question 6.2's parenthetical allowance is (t − 1)(k + 1). Question 6.1 uses a common valuation. Corollary 2.6 settles the two-recipient case.",
+          "source_statement": "Fair splitting of necklaces with valued beads, arXiv:2612.09956v1, §6.3, Question 6.2, p. 24, first cut allowance. The abstract, §1.1 and Definition 1.1 provide the colouring, divisibility and open-necklace conventions."
+        },
+        "dependencies": "The source uses Definition 1.1 and §6.3. The Lean statement uses finite types, finite set filters, intersections and sums, and the maximum of a nonempty finite set of real values.",
+        "domains": "Natural counts, finite linearly ordered positions, finite colour and recipient index types, and real nonnegative bead values.",
+        "evidence": {
+          "audit_sha256": "7770a3e6abf955b24e502c11d1e75c698d3cdf871d0704fa916d35c90d89a770",
+          "owner_pull_request": 1,
+          "proposal_sha256": "889baa3373e6ce9ecafe46d884598be050f74f40d87d7ee2db3b3c08c619a401"
+        },
+        "nonvacuity": "For any t ≥ 3 and k ≥ 1, a necklace with t beads per colour and distinct constant valuations is admissible.",
+        "preparer": "site-publication-e077c0c590604d73bdad88834e1b5f523f102bf5",
+        "reviewer": "site-review-UxcO5_DXeERTyci7tM4WzFtYTu0H_9i1IMBF_CpKlZ8",
+        "source_sha256": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae",
+        "target_digest": "5c7b299a85b9b332bd0b1757fbb1ecffd26e7a5667a04810f87ea5e6026a6655"
+      },
       "source": {
         "authors": [
           "Noga Alon",
@@ -37,7 +61,7 @@
         "revision": "e077c0c590604d73bdad88834e1b5f523f102bf5",
         "sha256": "631a458ae056facfba9a4b2bb62e7d30323e122e2b510c7a90877178fae022ae"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c7b299a85b9b332bd0b1757fbb1ecffd26e7a5667a04810f87ea5e6026a6655"
     }
   }
